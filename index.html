@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Cell Portal</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<section id="auth" class="auth">
+  <div class="auth-card">
+    <p class="eyebrow">COLLEGE PLACEMENT CELL</p>
+    <h1>Student Portal</h1>
+    <p>Manage your career opportunities in one place.</p>
+    <div class="tabs"><button type="button" onclick="showAuth('login')">Login</button><button type="button" onclick="showAuth('register')">Register</button></div>
+    <form id="loginForm">
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button class="primary">Login</button>
+    </form>
+    <form id="registerForm" hidden>
+      <label>Full name<input name="name" required></label>
+      <label>Register number<input name="roll" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" minlength="6" required></label>
+      <button class="primary">Create account</button>
+    </form>
+    <p id="authMessage" role="status"></p>
+    <small>Frontend demo only. Use fictional details and a dummy password.</small>
+  </div>
+</section>
+<div id="portal" hidden>
+  <aside>
+    <h2>Placement Cell</h2><p>Student workspace</p>
+    <nav id="nav">
+      <button onclick="showPage('dashboard')">Dashboard</button>
+      <button onclick="showPage('profile')">Student Profile</button>
+      <button onclick="showPage('academic')">Academic Details</button>
+      <button onclick="showPage('resume')">Resume Upload</button>
+      <button onclick="showPage('companies')">Eligible Companies</button>
+      <button onclick="showPage('status')">Application Status</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </aside>
+  <main>
+    <header><span>Student Placement Portal</span><strong id="studentName"></strong></header>
+    <section id="dashboard" class="page">
+      <p class="eyebrow">STUDENT DASHBOARD</p><h1 id="welcome"></h1><p>Explore placement opportunities and track your progress.</p>
+      <div class="stats"><article><p>Eligible companies</p><h2 id="eligibleCount">0</h2></article><article><p>Applications submitted</p><h2 id="appliedCount">0</h2></article><article><p>Selected</p><h2 id="selectedCount">0</h2></article></div>
+      <article><h2>Getting started</h2><p>Complete your profile and academic details, select your resume, then explore eligible placement drives.</p><button class="primary" onclick="showPage('academic')">Update academic details</button></article>
+    </section>
+    <section id="profile" class="page" hidden><h1>Student Profile</h1><article><form id="profileForm">
+      <label>Full name<input name="name" required></label><label>Register number<input name="roll" required></label><label>Email<input name="email" type="email" readonly></label><label>Phone number<input name="phone" type="tel"></label><label>Department<select name="department" required><option value="">Select department</option><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option></select></label><button class="primary">Save profile</button>
+    </form></article></section>
+    <section id="academic" class="page" hidden><h1>Academic Details</h1><article><form id="academicForm">
+      <label>10th marks (%)<input name="tenth" type="number" min="0" max="100" step="0.01" required></label><label>12th marks (%)<input name="twelfth" type="number" min="0" max="100" step="0.01" required></label><label>CGPA (out of 10)<input name="cgpa" type="number" min="0" max="10" step="0.01" required></label><label>Active backlogs<input name="backlogs" type="number" min="0" step="1" required></label><label>Technical skills<textarea name="skills" placeholder="Python, HTML, CSS" required></textarea></label><button class="primary">Save academic details</button>
+    </form></article></section>
+    <section id="resume" class="page" hidden><h1>Resume Upload</h1><article><form id="resumeForm"><label>Select PDF resume (maximum 5 MB)<input type="file" id="resumeFile" accept=".pdf,application/pdf" required></label><button class="primary">Select resume</button></form><p id="resumeInfo"></p><small>Demo: only the filename is retained in memory; no file is uploaded to a server.</small></article></section>
+    <section id="companies" class="page" hidden><h1>Eligible Companies</h1><p>Sample placement drives are filtered using your saved department, CGPA and active backlogs.</p><div id="companyList" class="company-grid"></div></section>
+    <section id="status" class="page" hidden><h1>Application Status</h1><article class="table-wrap"><table><thead><tr><th>Company</th><th>Role</th><th>Applied on</th><th>Status</th></tr></thead><tbody id="applicationList"></tbody></table></article><p>Selection updates will be supplied by the admin backend in the integrated project.</p></section>
+    <p id="notice" role="status"></p>
+  </main>
+</div>
+</body>
+</html>
